@@ -1,0 +1,734 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>🎂 Joyeux Anniversaire Lélenda 🎂</title>
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Cinzel+Decorative:wght@400;700&family=Noto+Sans+KR:wght@300;400;700&family=Playfair+Display:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --gold: #ffd700;
+  --gold2: #ffb300;
+  --purple: #a855f7;
+  --dark: #05000f;
+  --artist-color: #ffd700;
+}
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { height: 100%; overflow: hidden; background: var(--dark); font-family: 'Noto Sans KR', sans-serif; }
+
+/* ══ PARTICLES ══ */
+#particles { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+.star-p { position: absolute; background: #fff; border-radius: 50%; animation: starPulse var(--sd) ease-in-out infinite alternate; }
+@keyframes starPulse { from { opacity:.05; transform:scale(1); } to { opacity:.85; transform:scale(1.5); } }
+.floaty { position: absolute; font-size: var(--fs); animation: floatUp var(--fd) linear infinite; opacity: 0; pointer-events: none; }
+@keyframes floatUp {
+  0%   { transform: translateY(100vh) rotate(0deg); opacity: 0; }
+  10%  { opacity: .7; }
+  90%  { opacity: .3; }
+  100% { transform: translateY(-10vh) rotate(360deg); opacity: 0; }
+}
+
+/* ══ LOADING ══ */
+#loadingScreen {
+  position: fixed; inset: 0; z-index: 200;
+  background: var(--dark);
+  display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 22px;
+  transition: opacity 1s ease;
+}
+#loadingScreen.gone { opacity: 0; pointer-events: none; }
+.loading-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(18px, 3vw, 38px); color: var(--gold);
+  text-align: center; padding: 0 20px; line-height: 1.4;
+  animation: shimmer 2s ease-in-out infinite;
+}
+@keyframes shimmer {
+  0%,100% { text-shadow: 0 0 30px rgba(255,215,0,.5); }
+  50%      { text-shadow: 0 0 70px rgba(255,215,0,1), 0 0 120px rgba(200,100,255,.5); }
+}
+.loading-bar-wrap { width: 220px; height: 3px; background: rgba(255,215,0,.15); border-radius: 2px; }
+.loading-bar { height: 100%; background: linear-gradient(90deg, var(--gold2), var(--purple)); border-radius: 2px; animation: loadProg 2.2s ease forwards; }
+@keyframes loadProg { from { width:0; } to { width:100%; } }
+.loading-sub { font-size: 11px; color: rgba(180,120,255,.6); letter-spacing: 3px; }
+
+/* ══ HOME SCREEN ══ */
+#homeScreen {
+  position: fixed; inset: 0; z-index: 10;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  transition: opacity .8s ease, transform .8s ease;
+}
+#homeScreen.hidden { opacity: 0; transform: scale(1.04); pointer-events: none; }
+#homeBg {
+  position: absolute; inset: 0;
+  background: url('composants/image-fond.jpg') center/cover no-repeat;
+  animation: bgBreathe 8s ease-in-out infinite;
+}
+@keyframes bgBreathe { 0%,100%{transform:scale(1);} 50%{transform:scale(1.04);} }
+#homeBgOverlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to bottom, rgba(5,0,15,.5) 0%, rgba(5,0,15,.25) 50%, rgba(5,0,15,.75) 100%);
+}
+.home-content { position: relative; z-index: 1; text-align: center; padding: 0 20px; }
+.home-title {
+  font-family: 'Cinzel Decorative', cursive;
+  font-size: clamp(20px, 4vw, 50px); color: var(--gold);
+  line-height: 1.3; margin-bottom: 8px;
+  animation: shimmer 3s ease-in-out infinite;
+}
+.home-sub {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: clamp(11px, 1.5vw, 18px); color: rgba(220,180,255,.8);
+  letter-spacing: 4px; margin-bottom: 40px;
+}
+.home-grid { display: flex; flex-wrap: wrap; justify-content: center; gap: 16px; max-width: 760px; }
+.home-card {
+  display: flex; flex-direction: column; align-items: center; gap: 7px;
+  cursor: pointer; transition: transform .3s;
+  animation: cardIn .6s ease both;
+}
+.home-card:hover { transform: translateY(-8px) scale(1.08); }
+@keyframes cardIn { from{opacity:0;transform:translateY(28px);} to{opacity:1;transform:translateY(0);} }
+.home-ring {
+  width: 78px; height: 78px; border-radius: 50%; overflow: hidden;
+  border: 2.5px solid rgba(255,215,0,.35);
+  animation: ringPulse 3s ease-in-out infinite;
+  transition: all .3s;
+}
+.home-card:hover .home-ring {
+  border-color: var(--gold);
+  box-shadow: 0 0 22px rgba(255,215,0,.6), 0 0 44px rgba(255,215,0,.25);
+  animation: none;
+}
+@keyframes ringPulse { 0%,100%{box-shadow:0 0 0 0 rgba(255,215,0,.3);} 50%{box-shadow:0 0 14px 4px rgba(255,215,0,.2);} }
+.home-ring img { width:100%; height:100%; object-fit:cover; object-position:top center; transition:transform .4s; }
+.home-card:hover .home-ring img { transform:scale(1.12); }
+.home-ring-fb { width:100%; height:100%; display:flex; align-items:center; justify-content:center; font-size:28px; }
+.home-name { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:2px; color:#e0c0ff; }
+.home-song { font-size:9px; color:rgba(255,215,0,.6); text-align:center; max-width:82px; line-height:1.3; }
+
+/* ══ ARTIST SCREEN ══ */
+#artistScreen {
+  position: fixed; inset: 0; z-index: 5;
+  opacity: 0; pointer-events: none;
+  transition: opacity .7s ease;
+  display: flex; flex-direction: column;
+  overflow: hidden;
+}
+#artistScreen.visible { opacity: 1; pointer-events: all; }
+#artistBg { position: absolute; inset: 0; transition: background 1s ease; }
+
+/* TOP BAR */
+.topbar {
+  position: relative; z-index: 3;
+  display: flex; align-items: center; gap: 14px;
+  padding: 12px 22px;
+  background: rgba(0,0,0,.5); backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(255,215,0,.12);
+}
+.back-btn {
+  background: rgba(255,215,0,.1); border: 1px solid rgba(255,215,0,.35);
+  color: var(--gold); font-size: 13px; padding: 5px 14px; border-radius: 20px;
+  cursor: pointer; transition: all .2s; font-family: 'Noto Sans KR', sans-serif;
+}
+.back-btn:hover { background: rgba(255,215,0,.25); }
+.topbar-name { font-family:'Bebas Neue',sans-serif; font-size:26px; letter-spacing:3px; color:var(--gold); }
+.topbar-song { font-size:11px; color:rgba(200,150,240,.7); letter-spacing:2px; margin-top:1px; }
+
+/* MAIN LAYOUT */
+.artist-main {
+  position: relative; z-index: 1; flex: 1;
+  display: flex; overflow: hidden;
+}
+
+/* LEFT — artist photo */
+.artist-left {
+  width: 280px; flex-shrink: 0; position: relative; overflow: hidden;
+}
+.artist-photo-bg {
+  position: absolute; inset: 0;
+  background-size: cover; background-position: top center;
+  animation: photoFloat 7s ease-in-out infinite;
+  transition: background-image 1s ease;
+}
+@keyframes photoFloat { 0%,100%{transform:scale(1) translateY(0);} 50%{transform:scale(1.05) translateY(-10px);} }
+.artist-photo-overlay {
+  position: absolute; inset: 0;
+  background: linear-gradient(to right, rgba(5,0,15,0) 55%, rgba(5,0,15,1) 100%),
+              linear-gradient(to top, rgba(5,0,15,.8) 0%, transparent 35%);
+}
+.artist-watermark {
+  position: absolute; bottom: 18px; left: 12px; z-index: 2;
+  font-family: 'Bebas Neue', sans-serif; font-size: 54px;
+  color: rgba(255,215,0,.1); letter-spacing: 5px;
+  writing-mode: vertical-rl; transform: rotate(180deg);
+  line-height: 1; pointer-events: none;
+}
+
+/* RIGHT — parts */
+.artist-right {
+  flex: 1; overflow-y: auto;
+  padding: 18px 20px 24px 12px;
+  display: flex; flex-direction: column; gap: 28px;
+  scroll-behavior: smooth;
+}
+.artist-right::-webkit-scrollbar { width: 4px; }
+.artist-right::-webkit-scrollbar-thumb { background: rgba(255,215,0,.25); border-radius: 2px; }
+
+/* ── PART CARD ── */
+.part-card {
+  display: flex; align-items: center; gap: 20px;
+  padding: 16px;
+  border-radius: 20px;
+  background: rgba(0,0,0,.35);
+  border: 1px solid rgba(255,215,0,.08);
+  transition: border-color .5s, box-shadow .5s, opacity .5s, filter .5s;
+  position: relative;
+}
+.part-card.active-part {
+  border-color: rgba(255,215,0,.45);
+  box-shadow: 0 0 32px rgba(255,215,0,.12), inset 0 0 30px rgba(255,215,0,.04);
+}
+.part-card.waiting-part {
+  opacity: .55; filter: blur(.4px); pointer-events: all; cursor: pointer;
+}
+.part-card.waiting-part:hover {
+  opacity: .78; filter: blur(0); border-color: rgba(255,215,0,.28);
+  box-shadow: 0 0 18px rgba(255,215,0,.08);
+}
+.part-card.done-part {
+  opacity: .7; border-color: rgba(255,215,0,.12);
+}
+
+/* OVAL VIDEO WRAPPER */
+.oval-wrap {
+  flex-shrink: 0;
+  width: 300px; height: 210px;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 3px solid rgba(255,215,0,.3);
+  box-shadow: 0 0 0 0 rgba(255,215,0,.4);
+  transition: border-color .4s, box-shadow .4s;
+  position: relative;
+  background: #000;
+  cursor: pointer;
+}
+.part-card.active-part .oval-wrap {
+  border-color: var(--gold);
+  box-shadow: 0 0 24px rgba(255,215,0,.5), 0 0 50px rgba(255,215,0,.2);
+  animation: ovalGlow 2s ease-in-out infinite;
+}
+@keyframes ovalGlow {
+  0%,100% { box-shadow: 0 0 20px rgba(255,215,0,.4), 0 0 40px rgba(255,215,0,.15); }
+  50%      { box-shadow: 0 0 38px rgba(255,215,0,.7), 0 0 70px rgba(255,215,0,.3); }
+}
+.oval-wrap video {
+  width: 100%; height: 100%;
+  object-fit: cover;
+  display: block;
+}
+/* Waiting overlay on oval */
+.oval-waiting {
+  position: absolute; inset: 0;
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  background: rgba(5,0,15,.6);
+  transition: opacity .4s;
+}
+.oval-waiting.hidden { opacity: 0; pointer-events: none; }
+.oval-wait-icon { font-size: 28px; opacity: .5; }
+.oval-wait-txt { font-size: 9px; color: rgba(200,150,240,.5); letter-spacing: 2px; margin-top: 6px; }
+
+/* PART INFO RIGHT SIDE */
+.part-info { flex: 1; min-width: 0; }
+.part-label-badge {
+  display: inline-block;
+  font-family: 'Bebas Neue', sans-serif; font-size: 11px; letter-spacing: 3px;
+  color: var(--gold); background: rgba(255,215,0,.1);
+  border: 1px solid rgba(255,215,0,.3);
+  padding: 2px 10px; border-radius: 20px; margin-bottom: 10px;
+}
+
+/* MESSAGE BOX */
+.msg-box {
+  background: rgba(255,255,255,.04);
+  border: 1px solid rgba(255,215,0,.1);
+  border-radius: 14px;
+  padding: 12px 14px;
+  opacity: 0;
+  transform: translateY(12px);
+  transition: opacity .7s ease, transform .7s ease;
+}
+.msg-box.visible { opacity: 1; transform: translateY(0); }
+.msg-header { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
+.msg-avatar {
+  width: 28px; height: 28px; border-radius: 50%; overflow: hidden;
+  border: 1.5px solid rgba(255,215,0,.4); flex-shrink: 0;
+}
+.msg-avatar img { width:100%; height:100%; object-fit:cover; object-position:top center; }
+.msg-who { font-family:'Bebas Neue',sans-serif; font-size:13px; letter-spacing:2px; color:var(--gold); }
+.msg-theme { font-size:9px; color:rgba(200,150,240,.55); letter-spacing:2px; margin-top:1px; }
+.msg-text {
+  font-family: 'Playfair Display', serif; font-style: italic;
+  font-size: 12px; color: rgba(230,210,255,.85); line-height: 1.7;
+}
+
+/* ══ CONFETTI ══ */
+#confCanvas { position:fixed; inset:0; pointer-events:none; z-index:999; }
+</style>
+</head>
+<body>
+
+<canvas id="confCanvas"></canvas>
+<div id="particles"></div>
+
+<!-- LOADING -->
+<div id="loadingScreen">
+  <div class="loading-title">🎂 Joyeux Anniversaire<br>Lélenda 🎂</div>
+  <div class="loading-bar-wrap"><div class="loading-bar"></div></div>
+  <div class="loading-sub">✦ PRÉPARATION DE TA SURPRISE ✦</div>
+</div>
+
+<!-- HOME -->
+<div id="homeScreen">
+  <div id="homeBg"></div>
+  <div id="homeBgOverlay"></div>
+  <div class="home-content">
+    <div class="home-title">🎂 Joyeux Anniversaire Lélenda 🎂</div>
+    <div class="home-sub">✦ CLIQUE SUR TON ARTISTE PRÉFÉRÉ ✦</div>
+    <div class="home-grid" id="homeGrid"></div>
+  </div>
+</div>
+
+<!-- ARTIST -->
+<div id="artistScreen">
+  <div id="artistBg"></div>
+  <div class="topbar">
+    <button class="back-btn" onclick="goHome()">← Retour</button>
+    <div>
+      <div class="topbar-name" id="topbarName"></div>
+      <div class="topbar-song" id="topbarSong"></div>
+    </div>
+  </div>
+  <div class="artist-main">
+    <div class="artist-left">
+      <div class="artist-photo-bg" id="artistPhotoBg"></div>
+      <div class="artist-photo-overlay"></div>
+      <div class="artist-watermark" id="artistWatermark"></div>
+    </div>
+    <div class="artist-right" id="artistRight"></div>
+  </div>
+</div>
+
+<script>
+/* ════════════════════════════════
+   DATA
+════════════════════════════════ */
+const MEMBERS = [
+  {
+    id:'JIN', name:'JIN', full:'Jin (Seokjin)', role:'Vocal · Visual',
+    color:'#e87caa',
+    gradient:'radial-gradient(ellipse at 25% 55%, rgba(232,124,170,.22) 0%, transparent 55%), radial-gradient(ellipse at 80% 20%, rgba(255,160,200,.1) 0%, transparent 50%)',
+    photo:'composants/JIN-img.webp', fallback:'🌸',
+    song:'The Astronaut',
+    videoFile:'composants/JIN.mp4',
+    messages:[
+      { who:'Jin 🌸', theme:'The Astronaut',
+        text:"Lélenda, tu es comme une étoile qui voyage à travers l'univers — unique, lumineuse, impossible à ignorer. The Astronaut te dit : même au bout du cosmos, tu es chez toi dans nos cœurs. Joyeux anniversaire ! 💜" },
+      { who:'Jin 🌸', theme:'The Astronaut',
+        text:"Les étoiles ne brillent pas pour être vues — elles brillent parce que c'est leur nature. Toi aussi, tu illumines tout sans même t'en rendre compte. Continue de briller, Lélenda. 🌟💜" },
+      { who:'Jin 🌸', theme:'The Astronaut',
+        text:"Même en mission spatiale, le cœur revient toujours là où il est aimé. Aujourd'hui c'est ton jour — que chaque seconde soit aussi précieuse que les étoiles. Worldwide beautiful ! 💜🚀" }
+    ]
+  },
+  {
+    id:'SUGA', name:'SUGA', full:'SUGA (Yoongi)', role:'Rapper · Producer',
+    color:'#aaaacc',
+    gradient:'radial-gradient(ellipse at 30% 45%, rgba(150,140,200,.18) 0%, transparent 55%), radial-gradient(ellipse at 70% 80%, rgba(100,80,180,.12) 0%, transparent 50%)',
+    photo:'composants/SUGA-img.webp', fallback:'🖤',
+    song:'Agust D – AMYGDALA',
+    videoFile:'composants/SUGA.mp4',
+    messages:[
+      { who:'SUGA 🖤', theme:'AMYGDALA',
+        text:"AMYGDALA — le centre des émotions. Tout ce que tu as vécu, chaque joie, chaque larme, a sculpté la personne incroyable que tu es aujourd'hui. Lélenda, ton histoire mérite d'être célébrée. Joyeux anniversaire. 💜" },
+      { who:'SUGA 🖤', theme:'AMYGDALA',
+        text:"Yoongi dit : la douleur devient art, les cicatrices deviennent force. Toi Lélenda, tu transformes chaque moment en quelque chose de beau. C'est ça ta vraie magie. 🖤💜" },
+      { who:'SUGA 🖤', theme:'AMYGDALA',
+        text:"Reste vraie, reste toi. Dans un monde qui veut te changer, ta singularité est ta plus grande richesse. Agust D te souhaite un anniversaire digne de la force que tu es. 💜🔥" }
+    ]
+  },
+  {
+    id:'RM', name:'RM', full:'RM (Namjoon)', role:'Leader · Rapper',
+    color:'#4a90d9',
+    gradient:'radial-gradient(ellipse at 20% 40%, rgba(74,144,217,.2) 0%, transparent 55%), radial-gradient(ellipse at 75% 70%, rgba(100,200,255,.1) 0%, transparent 50%)',
+    photo:'composants/RM-img.jpg', fallback:'👑',
+    song:'Wild Flower',
+    videoFile:'composants/RM.mp4',
+    messages:[
+      { who:'RM 👑', theme:'Wild Flower',
+        text:"Wild Flower — une fleur sauvage pousse là où personne ne l'attend, dans les fissures, dans le vent, contre tout. Lélenda, tu es exactement ça : libre, forte, impossible à dompter. Joyeux anniversaire ! 💜" },
+      { who:'RM 👑', theme:'Wild Flower',
+        text:"Namjoon dit : il n'y a pas de beau sans cicatrices. Chaque année qui passe t'ajoute une couche de profondeur, de grâce, de sagesse. Tu fleuris encore et encore. 🌿💜" },
+      { who:'RM 👑', theme:'Wild Flower',
+        text:"Que cette nouvelle année t'apporte la paix que tu mérites, les rêves que tu poursuis, et les gens qui t'aiment pour ce que tu es vraiment. Wild Flower forever, Lélenda. 💜✨" }
+    ]
+  },
+  {
+    id:'JHOPE', name:'j-hope', full:'j-hope (Hoseok)', role:'Dancer · Rapper',
+    color:'#f5a623',
+    gradient:'radial-gradient(ellipse at 25% 45%, rgba(245,166,35,.2) 0%, transparent 55%), radial-gradient(ellipse at 80% 25%, rgba(255,200,50,.12) 0%, transparent 50%)',
+    photo:'composants/JH-img.jpg', fallback:'☀️',
+    song:'MONA LISA',
+    videoFile:'composants/J-HOPE.mp4',
+    messages:[
+      { who:'j-hope ☀️', theme:'MONA LISA',
+        text:"MONA LISA — une œuvre d'art intemporelle, mystérieuse et magnifique. Lélenda, comme elle, tu es une masterpiece qu'on ne se lasse jamais d'admirer ! YAH ! Joyeux anniversaire ! ☀️💜" },
+      { who:'j-hope ☀️', theme:'MONA LISA',
+        text:"Hoseok dit : sois ton propre soleil ! Même les jours sombres, même les tempêtes — la lumière revient toujours. Et toi Lélenda, tu ES cette lumière pour ceux qui t'entourent ! 🌞💜" },
+      { who:'j-hope ☀️', theme:'MONA LISA',
+        text:"On ne peut pas voir la Mona Lisa sans sourire intérieurement. C'est pareil avec toi — tu mets de la joie là où tu passes. HOPE ON THE STREET ! Bonne fête Lélenda ! 💜🔥" }
+    ]
+  },
+  {
+    id:'JIMIN', name:'JIMIN', full:'Jimin (Jimin)', role:'Vocal · Dancer',
+    color:'#9b79e0',
+    gradient:'radial-gradient(ellipse at 30% 50%, rgba(155,121,224,.22) 0%, transparent 55%), radial-gradient(ellipse at 70% 20%, rgba(200,100,220,.12) 0%, transparent 50%)',
+    photo:'composants/JIMIN-img.jpg', fallback:'🌙',
+    song:'Closer Than This',
+    videos:['composants/JIMIN-1.mp4','composants/JIMIN-2.mp4','composants/JIMIN-3.mp4'],
+    messages:[
+      { who:'Jimin 🌙', theme:'Closer Than This',
+        text:"Closer Than This — parce que même à distance, même au bout du monde, certaines personnes restent proches du cœur. Lélenda, tu es de celles-là. Joyeux anniversaire 💜" },
+      { who:'Jimin 🌙', theme:'Closer Than This',
+        text:"La danse de Jimin dit ce que les mots ne peuvent pas. Et aujourd'hui, chaque mouvement, chaque note, c'est pour toi. Tu mérites toute cette beauté, Lélenda. 🌙💜" },
+      { who:'Jimin 🌙', theme:'Closer Than This',
+        text:"Plus proche que ça, c'est impossible. Tu es dans nos pensées, dans nos mélodies, dans nos silences. Bonne fête Lélenda — à jamais dans nos cœurs. 💜✨" }
+    ]
+  },
+  {
+    id:'V', name:'V', full:'V (Taehyung)', role:'Vocal · Visual',
+    color:'#3ecfa0',
+    gradient:'radial-gradient(ellipse at 25% 55%, rgba(62,207,160,.2) 0%, transparent 55%), radial-gradient(ellipse at 75% 25%, rgba(100,240,200,.1) 0%, transparent 50%)',
+    photo:'composants/V-img.jpg', fallback:'🎨',
+    song:"FRI(END)S",
+    videos:['composants/V-1.mp4','composants/V-2.mp4','composants/V-3.mp4'],
+    messages:[
+      { who:'V 🎨', theme:"FRI(END)S",
+        text:"FRI(END)S — dans ce mot se cache le mot END. Mais avec toi Lélenda, rien ne se termine jamais vraiment. Chaque fin est un nouveau début, chaque chanson une nouvelle page. Joyeux anniversaire 💜" },
+      { who:'V 🎨', theme:"FRI(END)S",
+        text:"Taehyung peint le monde en couleurs que personne d'autre ne voit. Et il dit : toi Lélenda, tu as cette même vision unique. Le monde est plus beau parce que tu y es. 🎨💜" },
+      { who:'V 🎨', theme:"FRI(END)S",
+        text:"Reste amie avec tes rêves, avec ta fantaisie, avec ta liberté. FRI(END)S pour toujours — V te souhaite un anniversaire plein de magie et de couleurs vives ! 💜🌈" }
+    ]
+  },
+  {
+    id:'JK', name:'JK', full:'Jungkook', role:'Golden Maknae',
+    color:'#ff8040',
+    gradient:'radial-gradient(ellipse at 30% 40%, rgba(255,128,64,.2) 0%, transparent 55%), radial-gradient(ellipse at 70% 75%, rgba(255,80,80,.12) 0%, transparent 50%)',
+    photo:'composants/JK-img.jpg', fallback:'⭐',
+    song:'Seven',
+    videos:['composants/JK-1.mp4','composants/JK-2.mp4','composants/JK-3.mp4'],
+    messages:[
+      { who:'Jungkook ⭐', theme:'Seven',
+        text:"SEVEN — sept jours par semaine, chaque jour, à chaque heure, Jungkook te dédie cette chanson. Lélenda, tu mérites d'être célébrée chaque instant de ta vie. Joyeux anniversaire ! 💜" },
+      { who:'Jungkook ⭐', theme:'Seven',
+        text:"Le Golden Maknae met tout son cœur dans chaque note. Et aujourd'hui, ces notes sont pour toi. Laisse la musique te porter, laisse ce moment être parfait. ⭐💜" },
+      { who:'Jungkook ⭐', theme:'Seven',
+        text:"SEVEN jours, SEVEN raisons de t'aimer, SEVEN fois joyeux anniversaire Lélenda ! Tu es précieuse, extraordinaire, irremplaçable. 365 jours de bonheur pour toi ! 💜🔥" }
+    ]
+  }
+];
+
+/* ════════════════════════════════
+   PARTICLES
+════════════════════════════════ */
+(function() {
+  const c = document.getElementById('particles');
+  for (let i = 0; i < 80; i++) {
+    const s = document.createElement('div'); s.className = 'star-p';
+    const sz = .7 + Math.random() * 2.2;
+    s.style.cssText = `width:${sz}px;height:${sz}px;top:${Math.random()*100}%;left:${Math.random()*100}%;--sd:${1.5+Math.random()*4}s;animation-delay:${Math.random()*5}s`;
+    c.appendChild(s);
+  }
+  const em = ['💜','✨','🌟','💫','🎵','🎶'];
+  for (let i = 0; i < 14; i++) {
+    const f = document.createElement('div'); f.className = 'floaty';
+    const fs = 10 + Math.random() * 14;
+    f.textContent = em[Math.floor(Math.random()*em.length)];
+    f.style.cssText = `--fs:${fs}px;--fd:${9+Math.random()*13}s;left:${Math.random()*100}%;animation-delay:${Math.random()*12}s`;
+    c.appendChild(f);
+  }
+})();
+
+/* ════════════════════════════════
+   HOME GRID
+════════════════════════════════ */
+const homeGrid = document.getElementById('homeGrid');
+MEMBERS.forEach((m, i) => {
+  const card = document.createElement('div');
+  card.className = 'home-card';
+  card.style.animationDelay = (i * 0.09) + 's';
+  card.innerHTML = `
+    <div class="home-ring">
+      <img src="${m.photo}" alt="${m.name}" onerror="this.style.display='none';this.nextElementSibling.style.display='flex'">
+      <div class="home-ring-fb" style="display:none;background:${m.color}33">${m.fallback}</div>
+    </div>
+    <div class="home-name">${m.name}</div>
+    <div class="home-song">♪ ${m.song}</div>`;
+  card.onclick = () => openArtist(m);
+  homeGrid.appendChild(card);
+});
+
+/* ════════════════════════════════
+   CONFETTI
+════════════════════════════════ */
+const confCanvas = document.getElementById('confCanvas');
+const confCtx = confCanvas.getContext('2d');
+let confParts = [], confRunning = false;
+function resizeConf() { confCanvas.width = innerWidth; confCanvas.height = innerHeight; }
+resizeConf(); window.addEventListener('resize', resizeConf);
+
+function burst(x, y) {
+  const cols = ['#ffd700','#ff6eb4','#7ec8e3','#b5e853','#ff9900','#c8a0f0','#ff4444','#00e5ff'];
+  for (let i = 0; i < 55; i++) {
+    confParts.push({
+      x: x ?? innerWidth/2, y: y ?? innerHeight/3,
+      vx: (Math.random()-.5)*11, vy: -3-Math.random()*9,
+      g: .28, color: cols[~~(Math.random()*cols.length)],
+      w: 5+Math.random()*7, h: 3+Math.random()*4,
+      r: Math.random()*360, rs: (Math.random()-.5)*9, life: 1
+    });
+  }
+  if (!confRunning) runConf();
+}
+function runConf() {
+  confRunning = true;
+  (function frame() {
+    confCtx.clearRect(0,0,confCanvas.width,confCanvas.height);
+    confParts = confParts.filter(p => p.life > 0);
+    confParts.forEach(p => {
+      p.x+=p.vx; p.y+=p.vy; p.vy+=p.g; p.r+=p.rs; p.life-=.011;
+      confCtx.save(); confCtx.globalAlpha=p.life;
+      confCtx.translate(p.x,p.y); confCtx.rotate(p.r*Math.PI/180);
+      confCtx.fillStyle=p.color; confCtx.fillRect(-p.w/2,-p.h/2,p.w,p.h);
+      confCtx.restore();
+    });
+    if (confParts.length) requestAnimationFrame(frame); else confRunning=false;
+  })();
+}
+
+/* ════════════════════════════════
+   STATE
+════════════════════════════════ */
+let activeVideos = [];
+let activeParts  = [];
+let activeM      = null;
+
+/* ════════════════════════════════
+   NAVIGATION
+════════════════════════════════ */
+function goHome() {
+  activeVideos.forEach(v => { try { v.pause(); v.src=''; } catch(e){} });
+  activeVideos=[]; activeParts=[]; activeM=null;
+  document.getElementById('artistScreen').classList.remove('visible');
+  document.getElementById('homeScreen').classList.remove('hidden');
+}
+
+function openArtist(m) {
+  activeM = m;
+  document.getElementById('homeScreen').classList.add('hidden');
+  document.getElementById('artistScreen').classList.add('visible');
+
+  // topbar
+  document.getElementById('topbarName').textContent = m.full;
+  document.getElementById('topbarSong').textContent  = '♪ ' + m.song;
+
+  // bg
+  document.getElementById('artistBg').style.background = m.gradient;
+
+  // left photo
+  document.getElementById('artistPhotoBg').style.backgroundImage = `url('${m.photo}')`;
+  document.getElementById('artistWatermark').textContent = m.name;
+
+  // build parts
+  const right = document.getElementById('artistRight');
+  right.innerHTML = '';
+  activeVideos=[]; activeParts=[];
+
+  const labels = ['PARTIE I','PARTIE II','PARTIE III'];
+  const multiFile = !!m.videos;
+
+  for (let i = 0; i < 3; i++) {
+    const src = multiFile ? m.videos[i] : null;
+    const part = makePart(m, src, labels[i], i);
+    right.appendChild(part.el);
+    activeParts.push(part);
+    activeVideos.push(part.video);
+  }
+
+  burst(innerWidth/2, innerHeight/3);
+
+  if (multiFile) {
+    playPart(0);
+  } else {
+    probeAndPlay(m);
+  }
+}
+
+/* build one part card */
+function makePart(m, src, label, idx) {
+  const el = document.createElement('div');
+  el.className = 'part-card ' + (idx===0 ? 'active-part' : 'waiting-part');
+  el.id = 'pc-' + idx;
+
+  const msg = m.messages[idx];
+
+  el.innerHTML = `
+    <div class="oval-wrap" id="ow-${idx}">
+      <video id="vid-${idx}" playsinline preload="none"></video>
+      <div class="oval-waiting" id="ow-wait-${idx}">
+        <div class="oval-wait-icon">${idx===0?'▶':'▶'}</div>
+        <div class="oval-wait-txt">${idx===0?'CHARGEMENT...':'CLIQUER POUR JOUER'}</div>
+      </div>
+    </div>
+    <div class="part-info">
+      <div class="part-label-badge">${label}</div>
+      <div class="msg-box" id="mb-${idx}">
+        <div class="msg-header">
+          <div class="msg-avatar"><img src="${m.photo}" alt="${m.name}" onerror="this.style.opacity=0"></div>
+          <div>
+            <div class="msg-who">${msg.who}</div>
+            <div class="msg-theme">♪ ${msg.theme}</div>
+          </div>
+        </div>
+        <div class="msg-text">${msg.text}</div>
+      </div>
+    </div>`;
+
+  if (src) {
+    el.querySelector(`#vid-${idx}`).src = src;
+  }
+
+  // Click anywhere on card → jump to this part
+  el.addEventListener('click', () => {
+    // only jump if not already the active one playing
+    playPart(idx, true);
+  });
+
+  return { el, video: el.querySelector(`#vid-${idx}`), idx, src };
+}
+
+/* probe single video duration then split */
+function probeAndPlay(m) {
+  const probe = document.createElement('video');
+  probe.preload = 'metadata';
+  probe.src = m.videoFile;
+  let done = false;
+
+  function proceed(dur) {
+    if (done) return; done = true;
+    probe.src = '';
+    const seg = dur / 3;
+    activeParts.forEach((p, i) => {
+      p.tStart = i * seg;
+      p.tEnd   = (i+1) * seg;
+      p.video.src = m.videoFile;
+      p.video.preload = 'none';
+    });
+    playPart(0);
+  }
+
+  probe.addEventListener('loadedmetadata', () => proceed(probe.duration || 180));
+  probe.addEventListener('error', () => proceed(180));
+  setTimeout(() => proceed(180), 6000); // hard fallback
+}
+
+/* play part idx — forced=true when user clicked manually */
+function playPart(idx, forced) {
+  if (idx >= activeParts.length) return;
+
+  // Stop ALL currently playing videos first
+  activeParts.forEach(p => {
+    try { p.video.pause(); } catch(e){}
+    // remove any lingering timeupdate listeners by cloning
+    const old = p.video;
+    const clone = old.cloneNode(false); // clone without listeners
+    clone.src = old.src;
+    clone.preload = 'none';
+    old.parentNode.replaceChild(clone, old);
+    p.video = clone;
+  });
+
+  // update card visual states
+  activeParts.forEach((p, i) => {
+    p.el.classList.remove('active-part','waiting-part','done-part');
+    if (i < idx)  p.el.classList.add('done-part');
+    if (i === idx) p.el.classList.add('active-part');
+    if (i > idx)  p.el.classList.add('waiting-part');
+    // update wait overlay text
+    const wt = document.getElementById(`ow-wait-${i}`);
+    if (wt) {
+      wt.querySelector('.oval-wait-txt').textContent = i === idx ? 'CHARGEMENT...' : 'CLIQUER POUR JOUER';
+      wt.querySelector('.oval-wait-icon').textContent = '▶';
+    }
+  });
+
+  const part  = activeParts[idx];
+  const video = part.video;
+  const waitEl = document.getElementById(`ow-wait-${idx}`);
+  const msgEl  = document.getElementById(`mb-${idx}`);
+
+  // scroll into view
+  part.el.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+
+  // show message immediately
+  setTimeout(() => { msgEl.classList.add('visible'); }, 200);
+
+  const isMulti = !!activeM.videos;
+
+  if (isMulti) {
+    video.src = part.src;
+    video.currentTime = 0;
+    video.load();
+    const prom = video.play();
+    if (prom) prom.catch(()=>{});
+    if (waitEl) waitEl.classList.add('hidden');
+    burst(innerWidth*.65, innerHeight*.4);
+
+    video.addEventListener('ended', function onEnd() {
+      burst(innerWidth*.65, innerHeight*.4);
+      setTimeout(() => playPart(idx+1), 700);
+    }, { once: true });
+
+  } else {
+    // single file segments — re-assign src after clone
+    video.src = activeM.videoFile;
+    video.currentTime = part.tStart || 0;
+    const prom = video.play();
+    if (prom) prom.catch(()=>{});
+    if (waitEl) waitEl.classList.add('hidden');
+    burst(innerWidth*.65, innerHeight*.4);
+
+    function onTime() {
+      if (video.currentTime >= (part.tEnd || 9999) - 0.25) {
+        video.removeEventListener('timeupdate', onTime);
+        video.pause();
+        setTimeout(() => playPart(idx+1), 700);
+      }
+    }
+    video.addEventListener('timeupdate', onTime);
+
+    video.addEventListener('ended', function onEnd() {
+      video.removeEventListener('timeupdate', onTime);
+      if (idx < activeParts.length-1) setTimeout(() => playPart(idx+1), 700);
+    }, { once: true });
+  }
+}
+
+/* ════════════════════════════════
+   LOADING SCREEN
+════════════════════════════════ */
+window.addEventListener('load', () => {
+  setTimeout(() => document.getElementById('loadingScreen').classList.add('gone'), 2300);
+});
+</script>
+</body>
+</html>
